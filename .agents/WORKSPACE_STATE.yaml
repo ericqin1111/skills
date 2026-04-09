@@ -1,0 +1,26 @@
+# 说明: 本文件由 scheduler-agent 调度中枢驱动。
+
+# 1. 当前执行主线 (The Active Thread)
+current_execution:
+  task_id: null                             # 待指派任务 ID
+  epic_id: null                             # 待指派 Epic ID
+  route_type: null                          # 待定路线: Feature/Logic_Update/Refactor/Bugfix/Chore
+  workflow: null
+  current_stage: "IDLE"                 # 系统初始状态为 IDLE
+  assigned_agent: "human"                   # 初始控制权在人类手中
+  status: "IDLE"                            # 等待启动
+  human_action_required: "请发送启动指令（例如：@scheduler-agent 启动新需求...）"
+  
+  # 阶段上下文缓存
+  context_snapshot:
+    target_files: []                        # 初始白名单为空
+    last_commit: null
+
+# 2. 澄清与抉择队列 (The Clarification Queue)
+pending_clarifications: []                  # 初始队列为空
+
+# 3. 阻塞队列 (The Blocked Queue)
+blocked_tasks: []                           # 初始无阻塞
+
+# 4. 短期记忆缓存 (Short-term Memory)
+recently_completed: []                      # 初始记录为空
